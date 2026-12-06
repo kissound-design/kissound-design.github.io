@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APOO WORKS</title>
+<style>
+:root{color-scheme:dark;--bg:#17161d;--edge:#33303f;--paper:#f6f0e8;--quiet:#c2b9c8;--accent:#ded2fd;--band-gap:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--paper);font:14px system-ui,"Noto Sans CJK KR",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrapper{max-width:1440px;padding:0 56px;margin:0 auto}
+header{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--edge)}
+.brand{display:flex;align-items:center;gap:13px;font-weight:800;font-size:23px;letter-spacing:-.06em}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#231c31;font-size:19px;line-height:1}
+nav{display:flex;gap:33px;color:var(--quiet);font-size:13px;font-weight:650}
+nav a:hover{color:white}
+.hero{display:grid;grid-template-columns:253px minmax(185px,.68fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin:35px 0 40px}
+.hero-copy{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:0 7px 16px 0}
+h1,h2,h3,p{margin:0}
+h1{font-weight:780;font-size:45px;line-height:1.2;letter-spacing:-.07em;word-break:keep-all}h1 span{display:block;font-size:28px;margin-top:5px;letter-spacing:-.075em}
+.hero-copy p{margin:17px 0 22px;color:var(--quiet);line-height:1.75;font-size:15px;word-break:keep-all}
+.cta{display:inline-flex;align-items:center;gap:24px;padding:12px 15px;border:1px solid #746680;border-radius:8px;color:var(--accent);font-weight:700}
+.frame{overflow:hidden;position:relative;margin:0;border-radius:12px;background:#211d2c}
+.frame :is(img,video){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.lead{aspect-ratio:9/16}
+.lead :is(img,video){object-position:50% 52%}
+.support{min-height:0;display:grid;grid-template-rows:1fr 1fr;gap:12px}
+.feature{display:grid;grid-template-columns:1.1fr 2.3fr;background:var(--bg);color:#231e2a;border-radius:15px;overflow:hidden;margin-bottom:26px}
+.feature-copy{background:#ede7de;padding:50px 36px;display:flex;flex-direction:column;justify-content:center}
+.feature h2 span{color:#664a9b}.feature h2{font-size:clamp(36px,4.8vw,74px);font-weight:800;line-height:.95;letter-spacing:-.075em}
+.feature p{font-size:16px;margin-top:20px;line-height:1.65;color:#514657;word-break:keep-all}
+.feature .frame{border-radius:0;min-height:300px}
+.feature .frame :is(img,video){width:calc(100% + 1px);height:calc(100% + 1px);object-position:50% 51%}
+.scene-strip{padding-bottom:48px}
+
+@media(max-width:1080px){
+.wrapper{padding:0 24px}
+.hero{grid-template-columns:minmax(0,.65fr) repeat(2,minmax(0,1fr))}
+.hero-copy{grid-column:1/-1;display:block}
+.hero-copy h1 span{display:inline-block;margin:0 0 0 .3em}
+}
+@media(max-width:560px){.wrapper{padding:0 15px}header{height:66px}.brand{font-size:18px}nav{gap:12px}.hero{gap:8px;margin-top:26px}.hero-copy{padding:0 0 12px}.hero-copy h1{font-size:32px}.hero-copy p{margin:9px 0 13px}.support{gap:8px;min-height:0}
+.hero{grid-template-columns:minmax(0,.66fr) minmax(0,1fr)}
+.support.secondary{grid-column:1/-1;grid-template-columns:1fr 1fr;grid-template-rows:none}
+.support.secondary .frame{aspect-ratio:1.9}
+.hero-copy h1 span{font-size:23px}
+.feature{grid-template-columns:1fr}.feature-copy{padding:20px}.feature .frame{min-height:172.8px}.scenes{gap:8px}}
+
+.hero,.feature{width:min(100%,1160px);margin-inline:auto}
+.hero-copy h1 span{font-size:24px}
+.hero{grid-template-columns:208px minmax(0,.66fr) repeat(2,minmax(0,1fr));margin-top:28px;margin-bottom:34px}
+.feature{margin-bottom:var(--band-gap)}
+.feature-copy{padding:29.8px 32px}
+.feature .frame{min-height:249.6px}
+.scene-strip{padding-bottom:48px}
+@media(max-width:1080px){
+.hero{grid-template-columns:minmax(0,.65fr) repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+.hero{grid-template-columns:minmax(0,.66fr) minmax(0,1fr)}
+.feature-copy{padding:22px}
+.feature .frame{min-height:172.8px}
+}
+
+.scene-strip{width:min(100%,1160px);margin-inline:auto}
+.scenes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.scenes .frame{grid-column:span 2;aspect-ratio:4/3;border-radius:10px}
+.scenes .frame video{object-position:var(--focus,50% 50%)}
+.scenes .frame:nth-last-child(2){grid-column:2/span 2}
+@media(max-width:740px){
+.scenes{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.scenes .frame,.scenes .frame:nth-last-child(2){grid-column:auto}
+}
+.hero-copy h1{font-size:34px;line-height:1.15;letter-spacing:-.075em}
+.hero-copy h1 span{display:block;font:inherit;font-size:26px;letter-spacing:-.07em;margin:5px 0 0}
+.hero-copy p{font-size:14px;line-height:1.65}
+@media(min-width:1081px){
+ .hero{width:min(100%,1264px);grid-template-columns:226px minmax(0,.69fr) minmax(0,1.035fr) minmax(0,.945fr);margin-bottom:39px}
+}
+@media(min-width:561px){
+ .hero>.support{grid-template-rows:minmax(0,1.12fr) minmax(0,.88fr)}
+ .hero>.support.secondary{grid-template-rows:minmax(0,.89fr) minmax(0,1.11fr)}
+}
+@media(max-width:560px){.hero-copy h1{font-size:30px}.hero-copy h1 span{font-size:24px}}
+
+.room-stories{width:min(100%,1020px);margin:64px auto 58px;display:grid;gap:40px}
+.room-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:26px}
+.room-story .story-copy{position:relative;z-index:1}
+.story-copy h2{font-size:clamp(36px,4.7vw,69px);font-weight:820;line-height:1;letter-spacing:-.085em;word-break:keep-all;color:#dfcef9}
+.story-copy p{max-width:15em;color:var(--quiet);font-size:15px;line-height:1.65;margin-top:13px;word-break:keep-all}
+.room-story .frame{aspect-ratio:var(--story-ratio);border-radius:12px;width:100%}
+.story-lens .frame,.story-scroll .frame{max-width:310px}
+.story-lens .story-copy,.story-scroll .story-copy{grid-column:1;grid-row:1;text-align:right}
+.story-lens .story-copy p,.story-scroll .story-copy p{margin-left:auto}
+.story-lens .frame,.story-scroll .frame{grid-column:2;grid-row:1;justify-self:start}
+.story-lens h2,.story-print h2{color:#f3dc8b}
+.story-figure .frame,.story-print .frame{grid-column:1;grid-row:1;justify-self:end}
+.story-figure .story-copy,.story-print .story-copy{grid-column:2;grid-row:1}
+.room-extras{max-width:820px}
+.room-extras .scenes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.room-extras .scenes .frame,.room-extras .scenes .frame:nth-last-child(2){grid-column:auto;aspect-ratio:16/10}
+@media(max-width:740px){
+ .room-stories{margin-top:34px;margin-bottom:36px;gap:27px}
+ .room-story{gap:14px}
+ .story-copy h2{font-size:clamp(26px,6vw,43px)}
+ .story-copy p{font-size:13px;line-height:1.5;margin-top:8px}
+}
+@media(max-width:400px){.room-story{grid-template-columns:1fr;gap:9px}
+ .room-story .story-copy{grid-column:1;grid-row:1;text-align:left}
+ .room-story .story-copy p{margin-left:0}
+ .room-story .frame{grid-column:1;grid-row:2;justify-self:start}
+ .story-lens .frame,.story-scroll .frame{width:70%;justify-self:end}
+}
+
+.hero-copy{justify-content:center}
+.hero-copy h1{font-size:36px;line-height:1.15}
+.hero-copy h1 span{font-size:22px;margin-top:7px}
+.hero-copy .cta{margin-top:22px}
+@media(max-width:560px){
+ .hero-copy h1{font-size:29px}
+ .hero-copy h1 span{font-size:19px}
+ .hero-copy .cta{margin-top:14px}
+}
+.trial-copy{display:block;margin-top:8px;color:#463363;font-weight:750}
+
+.editions{width:min(100%,1160px);margin:10px auto 76px}
+.editions h2{font-size:clamp(27px,4vw,48px);line-height:1.14;letter-spacing:-.065em;margin-bottom:20px}
+.edition-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.edition-card{display:flex;flex-direction:column;align-items:flex-start;padding:clamp(19px,3vw,34px);border:1px solid #454050;border-radius:13px;background:#21202a}
+.edition-card.pro{background:#282238;border-color:#65537c}
+.edition-card h3{font-size:16px;letter-spacing:-.02em}
+.edition-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px;font-variant-numeric:tabular-nums}
+.edition-price strong{font-size:clamp(27px,3.4vw,46px);letter-spacing:-.06em;color:#f6f0e8}
+.edition-license{margin-top:5px;color:#e5d4fc;font-size:14px;font-weight:750}
+.edition-price del{color:var(--quiet);font-size:15px}
+.edition-detail{margin:11px 0 19px;color:var(--quiet);font-size:15px;line-height:1.55;word-break:keep-all}
+.edition-action{display:inline-flex;margin-top:auto;align-items:center;justify-content:center;padding:11px 15px;border:1px solid #b69ede;border-radius:8px;background:#ded2fd;color:#271e35;font-size:14px;font-weight:750}
+.edition-action:hover{background:#eee4ff}
+.edition-action:focus-visible,.trial-copy:focus-visible{outline:2px solid #f5cf70;outline-offset:3px}
+.edition-stores{margin-top:auto;font-size:14px}
+.edition-stores ul{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 0;padding:0;list-style:none}
+.edition-stores li{padding:5px 9px;border:1px solid #5d4c72;border-radius:6px;color:#e5d9f7}
+.edition-stores small{margin-left:5px;color:var(--quiet)}
+.compare{margin-top:21px;width:100%;border-collapse:collapse;font-size:14px;text-align:left;line-height:1.55}
+.compare caption{text-align:left;color:#e9dff5;font-weight:750;padding:0 0 8px}
+.compare th,.compare td{padding:10px 12px;border-bottom:1px solid #383343;word-break:keep-all}
+.compare thead th{background:#23212c}
+.compare tbody th{font-weight:650}
+.compare tbody td{color:#cfc4d7}
+.edition-unit{white-space:nowrap}
+@media(max-width:560px){
+ .editions{margin-bottom:45px}
+ .edition-options{grid-template-columns:1fr;gap:9px}
+ .edition-detail{margin-bottom:12px}
+ .compare th,.compare td{padding:8px 5px;font-size:12px}
+}
+
+.brand-banners{width:min(100%,1160px);margin:0 auto;display:grid;gap:var(--band-gap)}
+.brand-band{display:grid;grid-template-columns:1.1fr 2.3fr;border-radius:15px;overflow:hidden;scroll-margin-top:20px;min-height:235px}
+.band-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(23px,3vw,41px);gap:12px}
+.band-copy h2{font-weight:820;font-size:clamp(34px,4vw,62px);line-height:.97;letter-spacing:-.075em}
+.band-copy h2 span{display:block}
+.band-copy p{font-size:15px;line-height:1.6;word-break:keep-all}
+.asset-band{color:#281e2d;background:#e5d9e9}
+.asset-band h2 span{color:#693f77}
+.band-link{font-size:14px;font-weight:750;border:1px solid currentColor;border-radius:7px;padding:8px 11px}
+.band-link:hover{background:#f1e9f3}
+.band-image{position:relative;margin:0;overflow:hidden;background:#f7f5f2;min-height:235px}
+.band-image img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:48% 48%}
+.game-band{background:#292035;color:#f7eef4}
+.game-band h2 span{color:#f0b5cb}
+.game-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:13px}
+.game-tile{position:relative;isolation:isolate;overflow:hidden;border-radius:10px;min-height:210px;display:flex;align-items:flex-end;padding:16px;background:#3d2942}
+.game-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.game-tile.claw::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 32%,#24152bd9)}
+.game-tile.claw:hover .game-name span{text-decoration:underline}
+.game-tile.santa{background:radial-gradient(ellipse at 72% 25%,#a44055 0%,#773046 35%,#4c213d 82%)}
+.game-name h3{font-size:clamp(15px,1.65vw,24px);line-height:1.24;letter-spacing:-.052em;word-break:keep-all}
+.game-name span{display:block;margin-top:6px;font-size:13px;color:#f9daeb}
+.cut-band{background:#222230;color:#f1e9fa}
+.cut-band h2 span{color:#d2bef5}
+.band-status{font-size:14px;color:#f2db91}
+.cut-art{display:grid;place-items:center;padding:18px;background:#29273b}
+.cut-frame{position:relative;box-sizing:border-box;width:min(86%,340px);aspect-ratio:1.618/1;border:1px solid #e4cc83;
+ background:linear-gradient(90deg,transparent calc(38.2% - .5px),#e4cc8380 38.2%,transparent calc(38.2% + .5px),transparent calc(61.8% - .5px),#e4cc8380 61.8%,transparent calc(61.8% + .5px)),
+ linear-gradient(0deg,transparent calc(38.2% - .5px),#e4cc8380 38.2%,transparent calc(38.2% + .5px),transparent calc(61.8% - .5px),#e4cc8380 61.8%,transparent calc(61.8% + .5px)),#302842}
+.cut-frame span{position:absolute;right:11px;bottom:7px;font-variant-numeric:tabular-nums;color:#e4cc83;font-size:13px}
+.brand-band :focus-visible{outline:2px solid #8064ba;outline-offset:3px}
+@media(max-width:740px){
+ .brand-band{grid-template-columns:1fr}
+ .band-copy{gap:9px}
+ .band-image{min-height:0;aspect-ratio:2.1}
+ .game-tile{min-height:150px;padding:11px}
+ .cut-art{min-height:165px}
+}
+@media(max-width:420px){header nav{gap:7px;font-size:12px}header .brand{gap:6px}.game-pair{gap:7px;padding:8px}}
+
+.stamp-preview{background:#e6dcea}
+.stamp-preview img{object-fit:contain;object-position:center}
+.game-tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 43%;z-index:-2;pointer-events:none}
+
+.asset-type-art{isolation:isolate;display:grid;place-items:center;min-height:235px;overflow:hidden;background:linear-gradient(115deg,#eee2ef,#cfb7db);color:#51375f;padding:18px}
+.stamp-type{display:flex;align-items:flex-end;gap:clamp(12px,2.5vw,38px);white-space:nowrap}
+.stamp-type strong{font-size:clamp(105px,16vw,230px);letter-spacing:-.115em;font-weight:880;line-height:.78;margin-right:.11em}
+.stamp-type span{font-size:clamp(23px,5.4vw,77px);line-height:.83;letter-spacing:-.06em;font-weight:800}
+.game-name small{display:block;color:#f2ccdf;font-size:11px;line-height:1.35;margin-top:3px}
+@media(max-width:740px){.asset-type-art{min-height:0;aspect-ratio:2.5}.stamp-type strong{font-size:clamp(84px,20vw,168px)}}
+
+.playback-resume,.playback-noscript{position:fixed;right:16px;bottom:16px;z-index:20;border:1px solid #b39bd9;border-radius:8px;background:#e2d4ff;color:#21192f;padding:10px 14px;font:700 14px system-ui}
+.playback-resume{cursor:pointer}
+.playback-resume:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.playback-noscript{max-width:calc(100vw - 32px);line-height:1.5}
+header{gap:14px}.langbar{display:flex;gap:4px;align-items:center}.langbar a{padding:7px 9px;border-radius:6px;white-space:nowrap}.langbar [aria-current]{background:#373043;color:white}@media(max-width:760px){header{height:auto;min-height:84px;flex-wrap:wrap;padding:12px 0;row-gap:8px}.langbar{width:100%;justify-content:flex-end}.langbar a{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<header>
+<a class="brand" href="#"><span class="brand-mark" aria-hidden="true">◈</span>APOO WORKS</a>
+<nav aria-label="Main navigation"><a href="#room">Room</a><a href="#assets">Assets</a><a href="#games">Games</a><a href="#cut">Cut</a></nav>
+<nav class="langbar" aria-label="Language"><a lang="en" hreflang="en" href="./en.html" aria-current="page"><span aria-hidden="true">🇺🇸</span> English</a> <a lang="ko" hreflang="ko" href="./"><span aria-hidden="true">🇰🇷</span> 한국어</a> <a lang="ja" hreflang="ja" href="./ja.html"><span aria-hidden="true">🇯🇵</span> 日本語</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="home-title">
+<div class="hero-copy"><h1 id="home-title">Find the angle you imagined. <span>Frame your next panel.</span></h1><a class="cta" href="#room">Explore APOO Room</a></div>
+<figure class="frame lead"><video muted playsinline loop preload="none" poster="./media/1.webp" data-src="./media/2.mp4" aria-label="A mannequin moves through a purple 3D space"></video></figure>
+<div class="support">
+<figure class="frame"><video muted playsinline loop preload="none" poster="./media/3.webp" data-src="./media/4.mp4" aria-label="A mint-green room in fisheye perspective"></video></figure>
+<figure class="frame"><video muted playsinline loop preload="none" poster="./media/5.webp" data-src="./media/6.mp4" aria-label="Two mannequins placed along perspective guides"></video></figure>
+</div>
+<div class="support secondary">
+<figure class="frame"><video muted playsinline loop preload="none" poster="./media/7.webp" data-src="./media/8.mp4" aria-label="Placing buildings and nearby objects"></video></figure>
+<figure class="frame"><video muted playsinline loop preload="none" poster="./media/9.webp" data-src="./media/10.mp4" aria-label="Two figures on a staircase"></video></figure>
+</div>
+</section>
+<section class="feature" id="room" aria-labelledby="room-title">
+<div class="feature-copy"><h2 id="room-title">APOO<br><span>Room</span></h2><p>Built by a working webtoon artist.<br>A simple studio for blocking out backgrounds.<a class="trial-copy" href="./lite/">Try APOO Room Lite for free (Korean interface).</a></p></div>
+<figure class="frame"><video muted playsinline loop preload="none" poster="./media/11.webp" data-src="./media/12.mp4" aria-label="City buildings rendered as fisheye line art"></video></figure>
+</section>
+
+<div class="brand-banners" aria-label="APOO WORKS products">
+<section class="brand-band asset-band" id="assets" aria-labelledby="asset-title">
+<div class="band-copy">
+<h2 id="asset-title">APOO <span>Assets</span></h2>
+<p><strong>Face Angle Stamp Pack</strong><br>81 Procreate stamp brushes for iPad.</p>
+<a class="band-link" href="https://www.etsy.com/listing/4573608078/81-face-angle-procreate-stamp-brushes" target="_blank" rel="noopener">View on Etsy</a>
+</div>
+<div class="asset-type-art" aria-hidden="true"><div class="stamp-type"><strong>81</strong><span>FACE<br>ANGLES</span></div></div>
+</section>
+<section class="brand-band game-band" id="games" aria-labelledby="games-title">
+<div class="band-copy">
+<h2 id="games-title">APOO <span>Game</span></h2>
+<p>Small games from APOO WORKS.</p>
+</div>
+<div class="game-pair">
+<a class="game-tile claw" href="https://apps.apple.com/kr/app/%EB%8F%84%EC%BF%84-%EB%BD%91%EA%B8%B0%EB%B0%A9/id6826982870" target="_blank" rel="noopener">
+<video muted playsinline loop preload="none" aria-hidden="true" poster="./media/13.webp" data-src="./media/14.mp4"></video>
+<div class="game-name"><h3>Tokyo Claw House</h3><span>Play on the App Store</span></div>
+</a>
+<article class="game-tile santa">
+<div class="game-name"><h3>APOO Santa</h3><span>Coming soon</span></div>
+</article>
+</div>
+</section>
+<section class="brand-band cut-band" id="cut" aria-labelledby="cut-title">
+<div class="band-copy">
+<h2 id="cut-title">APOO <span>Cut</span></h2>
+<p>Frame webtoon panels with the golden ratio and camera angles from film and animation.</p>
+<span class="band-status">Coming soon</span>
+</div>
+<div class="cut-art" aria-hidden="true"><div class="cut-frame"><span>1.618</span></div></div>
+</section>
+</div>
+
+<section class="room-stories" aria-label="APOO Room in action">
+<article class="room-story story-lens"><div class="story-copy"><h2>Fisheye perspective</h2><p>Widen the field of view in Pro to bring out depth and scale.</p></div><figure class="frame" style="--story-ratio:1080/1324"><video muted playsinline loop preload="none" poster="./media/15.webp" data-src="./media/16.mp4" aria-label="Looking down a staircase from above"></video></figure></article>
+<article class="room-story story-figure"><div class="story-copy"><h2>Drawing mannequins</h2><p>Set the distance between your characters.</p></div><figure class="frame" style="--story-ratio:2/1"><video muted playsinline loop preload="none" poster="./media/17.webp" data-src="./media/18.mp4" aria-label="Mannequins of different sizes in a scene"></video></figure></article>
+<article class="room-story story-scroll"><div class="story-copy"><h2>Vertical storytelling</h2><p>Guide the reader’s eye down the page.</p></div><figure class="frame" style="--story-ratio:3/4"><video muted playsinline loop preload="none" poster="./media/19.webp" data-src="./media/20.mp4" aria-label="Columns and perspective in a vertical panel"></video></figure></article>
+<article class="room-story story-print"><div class="story-copy"><h2>Framing for print</h2><p>Choose a 16:9 or 9:16 preset, or enter a custom ratio such as 4:3.</p></div><figure class="frame" style="--story-ratio:16/9"><video muted playsinline loop preload="none" poster="./media/21.webp" data-src="./media/22.mp4" aria-label="Line art of two figures"></video></figure></article>
+</section>
+<section class="scene-strip room-extras" aria-label="More demos"><div class="scenes"><figure class="frame"><video muted playsinline loop preload="none" poster="./media/23.webp" data-src="./media/24.mp4" aria-label="Large pillars in an open space in standard perspective"></video></figure><figure class="frame"><video muted playsinline loop preload="none" poster="./media/25.webp" data-src="./media/26.mp4" aria-label="Placing multiple objects"></video></figure><figure class="frame"><video muted playsinline loop preload="none" poster="./media/27.webp" data-src="./media/28.mp4" aria-label="Looping mannequin demo"></video></figure><figure class="frame" style="--focus:50% 48%"><video muted playsinline loop preload="none" poster="./media/29.webp" data-src="./media/30.mp4" aria-label="Comparing figures and perspective in a vertical frame"></video></figure></div></section>
+
+<section class="editions" id="editions" aria-labelledby="editions-title">
+<h2 id="editions-title">APOO Room Lite and Pro</h2>
+<div class="edition-options">
+<article class="edition-card" aria-labelledby="lite-title">
+<h3 id="lite-title">APOO Room Lite</h3>
+<p class="edition-price"><strong>Free</strong></p>
+<p class="edition-detail">Build a background, place your characters, and set the camera angle.</p>
+<a class="edition-action" id="lite-open" href="./lite/" target="_blank" rel="noopener">Open Lite (Korean interface)</a>
+</article>
+<article class="edition-card pro" aria-labelledby="pro-title">
+<h3 id="pro-title">APOO Room Pro</h3>
+<p class="edition-price"><strong>US$19</strong></p>
+<p class="edition-license">One purchase for lifetime use</p>
+<p class="edition-detail">Stage panels with more characters and poses.</p>
+<p class="edition-detail">Korean edition on ACON · ₩22,800. English edition on Gumroad · US$19.</p>
+<a class="edition-action" href="https://doridori88.gumroad.com/l/apoo-room-pro" target="_blank" rel="noopener">Buy the English edition on Gumroad · US$19</a>
+</article>
+</div>
+<table class="compare">
+<caption>Compare features</caption>
+<thead><tr><th scope="col">Feature</th><th scope="col">Lite</th><th scope="col">Pro</th></tr></thead>
+<tbody>
+<tr><th scope="row">Standard perspective</th><td>Included</td><td>Included</td></tr>
+<tr><th scope="row">Three-point perspective</th><td>Included</td><td>Included</td></tr>
+<tr><th scope="row">Fisheye perspective</th><td><span aria-label="Unavailable">×</span></td><td>Included</td></tr>
+<tr><th scope="row">Line art PNG</th><td>Included</td><td>Included</td></tr>
+<tr><th scope="row">Mannequins</th><td>Up to 2 basic figures</td><td>Child and muscular builds included</td></tr>
+<tr><th scope="row">Poses</th><td>7 basic poses</td><td>Additional poses</td></tr>
+<tr><th scope="row">Starting scenes</th><td>8 scenes, including a city layout option</td><td>11 scenes, including a large cube space</td></tr>
+<tr><th scope="row">Panel preview and webtoon frames</th><td>Unavailable</td><td>Included</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+</div>
+<button class="playback-resume" id="playback-resume" type="button" hidden>Play videos</button>
+<noscript><p class="playback-noscript">If videos appear still, open the page in Chrome or Edge with JavaScript enabled.</p></noscript>
+<script>
+const stillPreview=new URLSearchParams(location.search).has('still');
+if(!stillPreview){
+ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+ const videos=[...document.querySelectorAll('video')];
+ const resumeButton=document.querySelector('#playback-resume');
+ const onscreen=new Set();
+ const pending=new Set();
+ let motionRequested=false;
+ let autoplayBlocked=false;
+ const drawPlaybackControl=()=>{
+   resumeButton.hidden=!(onscreen.size&&(autoplayBlocked||(reducedMotion.matches&&!motionRequested)));
+ };
+ function syncPlayback(){
+   for(const video of videos){
+     if(document.hidden||(reducedMotion.matches&&!motionRequested)||!onscreen.has(video)){
+       video.pause();
+       continue;
+     }
+     if((autoplayBlocked&&!motionRequested)||!video.paused||pending.has(video))continue;
+     video.muted=true;
+     video.defaultMuted=true;
+     if(!video.getAttribute('src'))video.src=video.dataset.src;
+     pending.add(video);
+     video.play().catch(error=>{
+       if(error.name==='NotAllowedError'){
+         autoplayBlocked=true;
+         motionRequested=false;
+       }
+     }).finally(()=>{
+       pending.delete(video);
+       drawPlaybackControl();
+     });
+   }
+   drawPlaybackControl();
+ }
+ resumeButton.addEventListener('click',()=>{
+   autoplayBlocked=false;
+   motionRequested=true;
+   syncPlayback();
+ });
+ if('IntersectionObserver' in window){
+   const viewport=new IntersectionObserver(entries=>{
+     for(const entry of entries){
+       if(entry.isIntersecting&&entry.intersectionRatio>=.15)onscreen.add(entry.target);
+       else onscreen.delete(entry.target);
+     }
+     syncPlayback();
+   },{threshold:[0,.15]});
+   for(const video of videos)viewport.observe(video);
+ }else{
+   let frame;
+   function checkVisible(){
+     cancelAnimationFrame(frame);
+     frame=requestAnimationFrame(()=>{
+       for(const v of videos){
+         const box=v.getBoundingClientRect();
+         const visibleH=Math.min(innerHeight,box.bottom)-Math.max(0,box.top);
+         if(box.height>0&&visibleH>=box.height*.15)onscreen.add(v);
+         else onscreen.delete(v);
+       }
+       syncPlayback();
+     });
+   }
+   checkVisible();
+   addEventListener('scroll',checkVisible,{passive:true});
+   addEventListener('resize',checkVisible);
+ }
+ reducedMotion.addEventListener?.('change',syncPlayback);
+ document.addEventListener('visibilitychange',syncPlayback);
+ window.addEventListener('pageshow',syncPlayback);
+}
+</script>
+
+
+</body>
+</html>
